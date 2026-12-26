@@ -1,0 +1,94 @@
+/* Public-site theme. Everything is scoped to .site so the admin page is unaffected. */
+#root:has(.site){overflow-x:clip;}
+.site{
+  --navy:#070d1f;--blue:#3b82f6;--blue-light:#22d3ee;
+  --card:rgba(255,255,255,.055);--text:#e8eefc;--muted:#9fb0cf;--border:rgba(148,178,255,.16);
+  color:var(--text);
+  background:
+    radial-gradient(900px 600px at 85% 8%,rgba(59,130,246,.18),transparent 70%),
+    radial-gradient(800px 600px at 0% 45%,rgba(139,92,246,.14),transparent 70%),
+    radial-gradient(800px 600px at 100% 80%,rgba(34,211,238,.10),transparent 70%),
+    #070d1f;
+}
+.site header{background:rgba(7,13,31,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.site .call-btn,.site .btn-primary{background:linear-gradient(120deg,#3b82f6,#7c3aed);box-shadow:0 8px 24px rgba(79,70,229,.45);transition:translate .2s,filter .2s;}
+.site .call-btn:hover,.site .btn-primary:hover{translate:0 -3px;filter:brightness(1.15);}
+.site .btn-secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--border)!important;}
+.site .btn-secondary:hover{background:rgba(255,255,255,.16);}
+
+.site .hero{
+  background:none;position:relative;max-width:1150px;margin:0 auto;text-align:left;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:60px 20px 100px;
+}
+.site .hero h1{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.15;margin:0 0 18px;
+  background:linear-gradient(100deg,#fff 30%,#7dd3fc 65%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.site .hero p{margin:0 0 30px;color:var(--muted);}
+.site .hero-buttons{justify-content:flex-start;}
+
+/* 3D laptop */
+.scene{height:380px;perspective:1100px;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.rig{position:relative;width:300px;height:220px;transform-style:preserve-3d;
+  transform:rotateX(calc(var(--my,0) * -14deg)) rotateY(calc(var(--mx,0) * 24deg));transition:transform .25s ease-out;}
+.laptop{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 9s ease-in-out infinite;}
+.lid{position:absolute;left:0;bottom:60px;width:300px;height:190px;border-radius:14px 14px 4px 4px;
+  background:linear-gradient(160deg,#64748b,#1e293b);padding:9px;transform-origin:bottom;animation:open 2s ease-out both;}
+.screen{height:100%;border-radius:8px;background:linear-gradient(135deg,#0b2a6b,#4c1d95);overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 0 50px rgba(59,130,246,.65);}
+.screen b{font-size:1.5rem;letter-spacing:3px;color:#fff;}
+.screen i{width:60%;height:5px;border-radius:3px;background:rgba(125,211,252,.4);}
+.screen i:nth-of-type(2){width:45%;}
+.screen i:nth-of-type(3){width:52%;}
+.screen small{color:#a5f3fc;font-size:.72rem;}
+.progress{width:60%;height:8px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;}
+.progress em{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#4ade80);animation:load 3.5s ease-in-out infinite;}
+.deck{position:absolute;left:0;bottom:-90px;width:300px;height:150px;transform-origin:top;transform:rotateX(76deg);
+  background:linear-gradient(#475569,#94a3b8);border-radius:4px 4px 16px 16px;padding:12px 16px;box-shadow:0 40px 60px rgba(0,0,0,.55);}
+.keys{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;}
+.keys i{height:15px;border-radius:3px;background:#0f172a;}
+.pad{width:90px;height:38px;border-radius:6px;background:rgba(15,23,42,.35);margin:10px auto 0;}
+.ring{position:absolute;left:-40px;top:-20px;width:380px;height:380px;border-radius:50%;border:2px dashed rgba(125,211,252,.28);
+  transform:translateZ(-120px);animation:turn 30s linear infinite;}
+.part{position:absolute;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;color:#fff;
+  border-radius:12px;border:1px solid rgba(255,255,255,.35);box-shadow:0 14px 30px rgba(0,0,0,.45);animation:bob 4s ease-in-out infinite;}
+.part-cpu{width:66px;height:66px;left:-46px;top:-34px;background:linear-gradient(135deg,#f59e0b,#b45309);--z:90px;}
+.part-ssd{width:96px;height:46px;right:-56px;top:-10px;background:linear-gradient(135deg,#06b6d4,#1d4ed8);--z:70px;animation-delay:-1s;}
+.part-ram{width:110px;height:36px;left:-50px;bottom:6px;background:linear-gradient(135deg,#22c55e,#065f46);--z:140px;animation-delay:-2s;}
+.part-fix{width:56px;height:56px;right:-30px;bottom:20px;font-size:1.6rem;border-radius:50%;background:linear-gradient(135deg,#a855f7,#6d28d9);--z:120px;animation-delay:-3s;}
+@keyframes spin{0%,100%{transform:rotateX(-8deg) rotateY(-26deg);}50%{transform:rotateX(-12deg) rotateY(22deg);}}
+@keyframes open{from{transform:rotateX(-88deg);}to{transform:rotateX(-6deg);}}
+@keyframes load{0%{width:5%;}80%,100%{width:100%;}}
+@keyframes turn{to{rotate:360deg;}}
+@keyframes bob{0%,100%{transform:translate3d(0,0,var(--z)) rotate(-7deg);}50%{transform:translate3d(0,-18px,var(--z)) rotate(8deg);}}
+
+/* Cards */
+.site .stats,.site .service-card,.site .product-card,.site .reviewer-card,.site .reviews-badge,.site .contact-card,.site .feedback-card{
+  background:var(--card);border:1px solid var(--border);backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(0,0,0,.3);}
+.site .stats{width:calc(100% - 32px);}
+.site .stat h3,.site .reviews-badge .score{color:var(--blue-light);}
+.site .service-card:hover,.site .product-card:hover,.site .reviewer-card:hover{border-color:rgba(34,211,238,.6);box-shadow:0 22px 50px rgba(34,211,238,.18);}
+.site .service-card .icon,.site .contact-row .icon{background:linear-gradient(135deg,rgba(59,130,246,.35),rgba(124,58,237,.35));box-shadow:0 8px 18px rgba(0,0,0,.3);}
+.site .service-card:hover .icon{animation:flip .8s ease;}
+@keyframes flip{to{transform:rotateY(360deg);}}
+.site .product-card img{background:#fff;}
+.site .about-card{background:var(--card);border:1px solid var(--border);}
+.site .form-row input,.site .form-row textarea{background:rgba(255,255,255,.07);color:var(--text);}
+.site footer{background:rgba(3,7,18,.7);border-top:1px solid var(--border);}
+
+/* Scroll reveal: uses translate so it never fights the tilt transform */
+.site .reveal{opacity:0;translate:0 36px;transition:opacity .7s ease,translate .7s ease,transform .15s ease-out;}
+.site .reveal.in{opacity:1;translate:0 0;}
+
+@media (max-width:860px){
+  .site .hero{grid-template-columns:1fr;text-align:center;padding-top:40px;}
+  .site .hero-buttons{justify-content:center;}
+  .scene{height:320px;}
+}
+@media (max-width:480px){
+  .scene{zoom:.72;height:380px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .laptop,.part,.ring,.lid,.progress em{animation:none;}
+  .laptop{transform:rotateX(-10deg) rotateY(-18deg);}
+  .lid{transform:rotateX(-6deg);}
+}
+.site .reviewer-card p.stars{color:#f5a623;font-style:normal;}

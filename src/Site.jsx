@@ -1,3 +1,5 @@
+import './theme.css'
+import useMotion from './useMotion'
 import TopOffer from './components/TopOffer'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -17,8 +19,10 @@ import FloatingButtons from './components/FloatingButtons'
 import Toast from './components/Toast'
 
 export default function Site() {
+  useMotion()
+
   return (
-    <>
+    <div className="site">
       <TopOffer />
       <Header />
       <Hero />
@@ -33,6 +37,6 @@ export default function Site() {
       <Footer />
       <FloatingButtons />
       <Toast />
-    </>
+    </div>
   )
 }
