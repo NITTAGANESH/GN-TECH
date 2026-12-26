@@ -153,3 +153,8 @@
 :root[data-theme='light'] .site .form-row input,:root[data-theme='light'] .site .form-row textarea{background:#fff;}
 :root[data-theme='light'] .site footer{background:#0b1e3d;}
 :root[data-theme='light'] .site footer a{color:#7dd3fc;}
+:root[data-theme='light'] .site .about-card{color:var(--text);box-shadow:0 12px 30px rgba(30,64,175,.1);}
+:root[data-theme='light'] .site .about-card h3{color:var(--blue);}
+:root[data-theme='light'] .site .review{background:#eef3fd;border-left:4px solid var(--blue);}
+:root[data-theme='light'] .site .review span{color:var(--muted);}
+:root[data-theme='light'] .site .star-btn:not(.filled){color:#aab6cc;}
