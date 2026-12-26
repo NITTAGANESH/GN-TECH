@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { adminGet, adminDelete, adminRequest } from '../api'
+import ReplyHelper from './ReplyHelper'
 
 function hasSummary(d) {
   return d.rating != null || d.total != null || !!d.maps_url || !!d.write_url
@@ -186,6 +187,8 @@ export default function ReviewsPanel({ token }) {
         </div>
         <button type="submit" className="btn-primary">Add Review</button>
       </form>
+
+      <ReplyHelper mapsUrl={data.maps_url} />
 
       <h3 style={{ margin: '24px 0 12px' }}>Shown on the site</h3>
       {data.reviews.length === 0 ? (
