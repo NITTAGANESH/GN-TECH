@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getJSON } from '../api'
 import CallLink from './CallLink'
+import ThemeToggle from './ThemeToggle'
 import { PHONE_PRIMARY, PHONE_PRIMARY_DISPLAY } from '../constants'
 
 const NAV_LINKS = [
@@ -45,6 +46,7 @@ export default function Header() {
         <CallLink number={PHONE_PRIMARY} className="call-btn">
           📞 {PHONE_PRIMARY_DISPLAY}
         </CallLink>
+        <ThemeToggle />
       </div>
     </header>
   )

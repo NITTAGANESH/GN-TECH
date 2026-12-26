@@ -125,3 +125,31 @@
 @media (prefers-reduced-motion:reduce){
   .site .product-card img,.site .product-card::after{animation:none!important;}
 }
+
+/* Dark / light toggle */
+.theme-toggle{width:40px;height:40px;flex-shrink:0;border-radius:50%;border:1px solid var(--border);
+  background:rgba(127,150,200,.16);font-size:1.15rem;cursor:pointer;transition:rotate .3s,scale .2s;}
+.theme-toggle:hover{rotate:20deg;scale:1.1;}
+
+:root[data-theme='light'] .site{
+  --blue:#1d4ed8;--blue-light:#0369a1;
+  --card:rgba(255,255,255,.85);--text:#14203a;--muted:#4b5a78;--border:rgba(30,64,175,.16);
+  background:
+    radial-gradient(900px 600px at 85% 8%,rgba(59,130,246,.16),transparent 70%),
+    radial-gradient(800px 600px at 0% 45%,rgba(139,92,246,.12),transparent 70%),
+    radial-gradient(800px 600px at 100% 80%,rgba(34,211,238,.12),transparent 70%),
+    #f4f7fd;
+}
+:root[data-theme='light'] .site header{background:rgba(255,255,255,.82);color:var(--text);}
+:root[data-theme='light'] .site .call-btn,:root[data-theme='light'] .site .btn-primary{color:#fff;}
+:root[data-theme='light'] .site .hero{color:var(--text);}
+:root[data-theme='light'] .site .hero h1{background-image:linear-gradient(100deg,#0b1e3d 30%,#1d4ed8 65%,#6d28d9);}
+:root[data-theme='light'] .site .badge{background:#fff;border-color:var(--border);}
+:root[data-theme='light'] .site .btn-secondary{background:#fff;color:#14203a;}
+:root[data-theme='light'] .site .btn-secondary:hover{background:#e6edfb;}
+:root[data-theme='light'] .site .stats,:root[data-theme='light'] .site .service-card,:root[data-theme='light'] .site .reviewer-card,
+:root[data-theme='light'] .site .reviews-badge,:root[data-theme='light'] .site .contact-card,:root[data-theme='light'] .site .feedback-card{
+  box-shadow:0 12px 30px rgba(30,64,175,.1);}
+:root[data-theme='light'] .site .form-row input,:root[data-theme='light'] .site .form-row textarea{background:#fff;}
+:root[data-theme='light'] .site footer{background:#0b1e3d;}
+:root[data-theme='light'] .site footer a{color:#7dd3fc;}
