@@ -2,24 +2,25 @@ import { useEffect, useState } from 'react'
 
 const KEY = 'gn-theme'
 
-export default function ThemeToggle() {
-  // Dark is the default; the visitor's choice is remembered on their device.
+export default function ThemeToggle({ storageKey = KEY, defaultLight = false }) {
+  // The choice is remembered on this device; the public site and admin keep their own.
   const [light, setLight] = useState(() => {
     try {
-      return localStorage.getItem(KEY) === 'light'
+      const saved = localStorage.getItem(storageKey)
+      return saved ? saved === 'light' : defaultLight
     } catch {
-      return false
+      return defaultLight
     }
   })
 
   useEffect(() => {
     document.documentElement.dataset.theme = light ? 'light' : 'dark'
     try {
-      localStorage.setItem(KEY, light ? 'light' : 'dark')
+      localStorage.setItem(storageKey, light ? 'light' : 'dark')
     } catch {
       // private browsing: the choice just isn't remembered
     }
-  }, [light])
+  }, [light, storageKey])
 
   const label = light ? 'Switch to dark mode' : 'Switch to light mode'
   return (
