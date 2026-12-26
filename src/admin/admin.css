@@ -453,3 +453,6 @@
 :root[data-theme='dark'] .admin-shell .admin-delete-btn{color:#f8a19a;border-color:#7a3b3b;}
 :root[data-theme='dark'] .admin-shell .admin-delete-btn:hover{background:#3a1d22;}
 :root[data-theme='dark'] .admin-shell .btn-primary{background:#2563eb;}
+
+/* overflow:hidden on the page wrappers stops the sidebar from sticking */
+body:has(.admin-shell),#root:has(.admin-shell){overflow-x:clip;}
