@@ -92,3 +92,36 @@
   .lid{transform:rotateX(-6deg);}
 }
 .site .reviewer-card p.stars{color:#f5a623;font-style:normal;}
+
+/* Product showcase (accessories and laptops) */
+.site #products .products-grid,.site #laptops .products-grid{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:24px;}
+.site #products .product-card,.site #laptops .product-card{
+  flex:0 1 235px;position:relative;overflow:hidden;border-radius:22px;padding:10px 10px 0;
+  background:linear-gradient(160deg,rgba(96,165,250,.22),rgba(124,58,237,.12) 55%,rgba(255,255,255,.04));}
+/* light tile + multiply makes white photo backgrounds melt into the spotlight */
+.site #products .product-card::before,.site #laptops .product-card::before{
+  content:"";position:absolute;left:10px;right:10px;top:10px;aspect-ratio:1/1;border-radius:16px;
+  background:radial-gradient(circle at 50% 38%,#fff 45%,#dbe6ff 75%,#b9c6f2);}
+.site #products .product-card::after,.site #laptops .product-card::after{
+  content:"";position:absolute;left:24%;right:24%;top:calc(100% - 100px);height:14px;border-radius:50%;
+  background:rgba(30,41,90,.35);filter:blur(7px);animation:shade 4s ease-in-out infinite;}
+.site #products .product-card img,.site #laptops .product-card img{
+  position:relative;display:block;background:transparent;mix-blend-mode:multiply;padding:22px;
+  border-radius:16px;animation:hover-float 4s ease-in-out infinite;transition:scale .35s,rotate .35s;}
+.site #products .product-card img.photo{object-fit:cover;mix-blend-mode:normal;padding:28px;border-radius:40px;}
+.site #products .product-card:hover img,.site #laptops .product-card:hover img{scale:1.12;rotate:-4deg;}
+.site #products .product-card p,.site #laptops .product-card p{
+  position:relative;padding:14px 8px 16px;font-size:.95rem;color:var(--text);}
+.site .product-card:nth-child(even) img,.site .product-card:nth-child(even)::after{animation-delay:-2s;}
+@keyframes hover-float{0%,100%{translate:0 0;}50%{translate:0 -8px;}}
+@keyframes shade{0%,100%{scale:1;opacity:1;}50%{scale:.78;opacity:.6;}}
+@media (max-width:560px){
+  .site #products .products-grid,.site #laptops .products-grid{gap:12px;}
+  .site #products .product-card,.site #laptops .product-card{flex-basis:calc(50% - 6px);}
+  .site #products .product-card img,.site #laptops .product-card img{padding:12px;}
+  .site #products .product-card::after,.site #laptops .product-card::after{top:calc(100% - 90px);}
+}
+@media (prefers-reduced-motion:reduce){
+  .site .product-card img,.site .product-card::after{animation:none!important;}
+}
