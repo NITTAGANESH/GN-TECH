@@ -430,3 +430,11 @@
   }
   .billing-item-amount{text-align:left;}
 }
+
+.admin-switch{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem;cursor:pointer;margin-bottom:4px;position:relative;}
+.admin-switch input{position:absolute;opacity:0;width:44px;height:24px;margin:0;cursor:pointer;}
+.admin-switch-track{width:44px;height:24px;border-radius:24px;background:#c4ccda;position:relative;flex-shrink:0;transition:background .2s;}
+.admin-switch-track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;}
+.admin-switch input:checked + .admin-switch-track{background:#1e6fd9;}
+.admin-switch input:checked + .admin-switch-track::after{left:23px;}
+.admin-switch input:focus-visible + .admin-switch-track{outline:2px solid #1e6fd9;outline-offset:2px;}

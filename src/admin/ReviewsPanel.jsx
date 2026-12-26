@@ -12,7 +12,7 @@ export default function ReviewsPanel({ token }) {
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
   const [summary, setSummary] = useState({ rating: '', total: '', maps_url: '', write_url: '' })
-  const [review, setReview] = useState({ author: '', rating: '5', text: '', when: '' })
+  const [review, setReview] = useState({ author: '', rating: '5', text: '', when: '', add_to_total: false })
 
   function apply(d) {
     setData(d)
@@ -82,7 +82,7 @@ export default function ReviewsPanel({ token }) {
         body: JSON.stringify({ ...review, rating: parseInt(review.rating, 10) }),
       })
       apply(d)
-      setReview({ author: '', rating: '5', text: '', when: '' })
+      setReview({ author: '', rating: '5', text: '', when: '', add_to_total: false })
     } catch (err) {
       setError(err.message)
     }
@@ -185,6 +185,14 @@ export default function ReviewsPanel({ token }) {
           <label>When (optional, e.g. "2 weeks ago")</label>
           <input type="text" value={review.when} onChange={(e) => setReview({ ...review, when: e.target.value })} />
         </div>
+        <label className="admin-switch">
+          <input type="checkbox" role="switch" checked={review.add_to_total} onChange={(e) => setReview({ ...review, add_to_total: e.target.checked })} />
+          <span className="admin-switch-track" aria-hidden="true" />
+          Increase the total review count by 1
+        </label>
+        <p style={{ color: 'var(--muted)', fontSize: '.82rem', margin: '0 0 14px' }}>
+          Leave off when copying a review that Google already counts.
+        </p>
         <button type="submit" className="btn-primary">Add Review</button>
       </form>
 
