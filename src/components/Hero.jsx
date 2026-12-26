@@ -1,9 +1,11 @@
 import CallLink from './CallLink'
+import Hero3D from './Hero3D'
 import { PHONE_PRIMARY } from '../constants'
 
 export default function Hero() {
   return (
     <div id="home" className="hero">
+      <div>
       <span className="badge">⭐ 5.0 Rated · Open 24 Hours</span>
       <h1>Trusted Computer & Laptop Repair Center in Boduppal, Hyderabad</h1>
       <p>
@@ -14,6 +16,8 @@ export default function Hero() {
         <CallLink number={PHONE_PRIMARY} className="btn-primary">Call Now</CallLink>
         <a href="#contact" className="btn-secondary">Get Directions</a>
       </div>
+      </div>
+      <Hero3D />
     </div>
   )
 }
