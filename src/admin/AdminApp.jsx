@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import AdminLogin from './AdminLogin'
+import ThemeToggle from '../components/ThemeToggle'
 import StatsPanel from './StatsPanel'
 import FeedbackPanel from './FeedbackPanel'
 import FinancialsPanel from './FinancialsPanel'
@@ -11,12 +12,12 @@ import BillingPanel from './BillingPanel'
 import ReviewsPanel from './ReviewsPanel'
 
 const TABS = [
-  { key: 'stats', label: 'Overview', Component: StatsPanel },
-  { key: 'feedback', label: 'Feedback', Component: FeedbackPanel },
-  { key: 'reviews', label: 'Google Reviews', Component: ReviewsPanel },
-  { key: 'financials', label: 'Financials', Component: FinancialsPanel },
-  { key: 'billing', label: 'Billing', Component: BillingPanel },
-  { key: 'gallery', label: 'Gallery', Component: GalleryPanel },
+  { key: 'stats', icon: '📊', label: 'Overview', Component: StatsPanel },
+  { key: 'feedback', icon: '💬', label: 'Feedback', Component: FeedbackPanel },
+  { key: 'reviews', icon: '⭐', label: 'Google Reviews', Component: ReviewsPanel },
+  { key: 'financials', icon: '💰', label: 'Financials', Component: FinancialsPanel },
+  { key: 'billing', icon: '🧾', label: 'Billing', Component: BillingPanel },
+  { key: 'gallery', icon: '🖼️', label: 'Gallery', Component: GalleryPanel },
 ]
 
 export default function AdminApp() {
@@ -32,28 +33,43 @@ export default function AdminApp() {
     return <AdminLogin onLogin={setToken} />
   }
 
-  const ActiveComponent = TABS.find((t) => t.key === activeTab).Component
+  const active = TABS.find((t) => t.key === activeTab)
+  const ActiveComponent = active.Component
 
   return (
     <div className="admin-shell">
-      <header className="admin-header">
-        <strong>GN Tech Solutions — Admin</strong>
+      <aside className="admin-sidebar">
+        <div className="admin-brand">
+          <img src="/images/logo.jpg" alt="" />
+          <div><strong>GN Tech</strong><span>Admin Panel</span></div>
+        </div>
+        <nav className="admin-nav">
+          {TABS.map((t) => (
+            <button
+              key={t.key}
+              className={`admin-nav-item${activeTab === t.key ? ' active' : ''}`}
+              aria-current={activeTab === t.key ? 'page' : undefined}
+              onClick={() => setActiveTab(t.key)}
+            >
+              <span aria-hidden="true">{t.icon}</span>
+              {t.label}
+            </button>
+          ))}
+        </nav>
         <button className="admin-logout-btn" onClick={handleLogout}>Log Out</button>
-      </header>
-      <nav className="admin-tabs">
-        {TABS.map((t) => (
-          <button
-            key={t.key}
-            className={`admin-tab${activeTab === t.key ? ' active' : ''}`}
-            onClick={() => setActiveTab(t.key)}
-          >
-            {t.label}
-          </button>
-        ))}
-      </nav>
-      <main className="admin-content">
-        <ActiveComponent token={token} />
-      </main>
+      </aside>
+      <div className="admin-main">
+        <header className="admin-topbar">
+          <h1>{active.label}</h1>
+          <div className="admin-topbar-right">
+            <span>{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
+            <ThemeToggle storageKey="gn-admin-theme" defaultLight />
+          </div>
+        </header>
+        <main className="admin-content">
+          <ActiveComponent token={token} />
+        </main>
+      </div>
     </div>
   )
 }

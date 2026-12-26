@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { draftReply } from './replyDraft'
 
+const EMPTY = { name: '', rating: '5', text: '' }
+
 export default function ReplyHelper({ mapsUrl }) {
-  const [input, setInput] = useState({ name: '', rating: '5', text: '' })
+  const [input, setInput] = useState(EMPTY)
   const [version, setVersion] = useState(0)
   const [reply, setReply] = useState('')
   const [copied, setCopied] = useState(false)
@@ -16,6 +18,10 @@ export default function ReplyHelper({ mapsUrl }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(reply)
+      // Ready for the next review: clear the inputs and close the reply box.
+      setInput(EMPTY)
+      setReply('')
+      setVersion(0)
       setCopied(true)
     } catch {
       setCopied(false)
@@ -43,6 +49,13 @@ export default function ReplyHelper({ mapsUrl }) {
       </div>
       <button type="submit" className="btn-primary">Write a reply</button>
 
+      {copied && !reply && (
+        <p style={{ color: '#1b8a3c', fontSize: '.85rem', marginTop: 10 }}>
+          Reply copied ✓ Paste it under the review.{' '}
+          {mapsUrl && <a href={mapsUrl} target="_blank" rel="noopener">Open Google reviews →</a>}
+        </p>
+      )}
+
       {reply && (
         <>
           <div className="form-row" style={{ marginTop: 14 }}>
@@ -50,7 +63,7 @@ export default function ReplyHelper({ mapsUrl }) {
             <textarea rows={6} value={reply} onChange={(e) => { setReply(e.target.value); setCopied(false) }} />
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-            <button type="button" className="btn-primary" onClick={copy}>{copied ? 'Copied ✓' : 'Copy reply'}</button>
+            <button type="button" className="btn-primary" onClick={copy}>Copy reply</button>
             <button type="button" className="admin-delete-btn" onClick={() => generate(version + 1)}>Another version</button>
             {mapsUrl && <a href={mapsUrl} target="_blank" rel="noopener">Open Google reviews →</a>}
           </div>
