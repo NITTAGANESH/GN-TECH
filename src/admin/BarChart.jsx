@@ -1,9 +1,11 @@
-export default function BarChart({ title, labels, series, format = String }) {
+export default function BarChart({ title, labels, series, format = String, onOpen }) {
   const max = Math.max(0, ...series.flatMap((s) => s.values))
 
   return (
     <div className="chart-card">
-      <h3>{title}</h3>
+      <h3>
+        <button type="button" className="chart-link" onClick={onOpen}>{title} →</button>
+      </h3>
       {series.length > 1 && (
         <div className="chart-legend">
           {series.map((s) => <span key={s.name}><i style={{ background: s.color }} />{s.name}</span>)}

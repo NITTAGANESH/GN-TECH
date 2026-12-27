@@ -10,9 +10,15 @@ import GalleryPanel from './GalleryPanel'
 // import ChatPanel from './ChatPanel'
 import BillingPanel from './BillingPanel'
 import ReviewsPanel from './ReviewsPanel'
+import CustomersPanel from './CustomersPanel'
+import ContactsPanel from './ContactsPanel'
+import MessagesPanel from './MessagesPanel'
 
 const TABS = [
   { key: 'stats', icon: '📊', label: 'Overview', Component: StatsPanel },
+  { key: 'customers', icon: '👥', label: 'Customers', Component: CustomersPanel },
+  { key: 'contacts', icon: '📞', label: 'Contacts', Component: ContactsPanel },
+  { key: 'messages', icon: '✉️', label: 'Messages', Component: MessagesPanel },
   { key: 'feedback', icon: '💬', label: 'Feedback', Component: FeedbackPanel },
   { key: 'reviews', icon: '⭐', label: 'Google Reviews', Component: ReviewsPanel },
   { key: 'financials', icon: '💰', label: 'Financials', Component: FinancialsPanel },
@@ -67,7 +73,13 @@ export default function AdminApp() {
           </div>
         </header>
         <main className="admin-content">
-          <ActiveComponent token={token} />
+          <ActiveComponent
+            token={token}
+            onNavigate={(key) => {
+              setActiveTab(key)
+              window.scrollTo(0, 0)
+            }}
+          />
         </main>
       </div>
     </div>
