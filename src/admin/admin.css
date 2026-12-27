@@ -456,3 +456,8 @@
 
 /* overflow:hidden on the page wrappers stops the sidebar from sticking */
 body:has(.admin-shell),#root:has(.admin-shell){overflow-x:clip;}
+
+button.kpi{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .15s,border-color .15s;}
+button.kpi:hover{transform:translateY(-3px);border-color:#2563eb;}
+.chart-link{background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;}
+.chart-link:hover{color:#2563eb;}

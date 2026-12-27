@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { adminGet } from '../api'
 import BarChart from './BarChart'
+import billedContacts from './billedContacts'
 
 const rupees = (n) => `₹${Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`
 
@@ -18,7 +19,7 @@ function byMonth(rows, amountOf) {
   })
 }
 
-export default function StatsPanel({ token }) {
+export default function StatsPanel({ token, onNavigate }) {
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
 
@@ -37,27 +38,27 @@ export default function StatsPanel({ token }) {
   const expense = byMonth(transactions.filter((t) => t.type === 'expense'), (t) => t.amount)
 
   const cards = [
-    { icon: '💰', label: 'Total Income', value: rupees(stats.total_income), tone: 'green' },
-    { icon: '🧾', label: 'Total Expenses', value: rupees(stats.total_expense), tone: 'orange' },
-    { icon: '📈', label: 'Net Profit', value: rupees(stats.net_profit), tone: 'blue' },
-    { icon: '🖨️', label: `Billed (${bills.length} bills)`, value: rupees(billed), tone: 'violet' },
-    { icon: '👥', label: 'Customers', value: stats.total_customers, tone: 'blue' },
-    { icon: '✉️', label: 'Contact Messages', value: stats.total_contacts, tone: 'violet' },
-    { icon: '⭐', label: `Rating (${stats.total_feedback} feedback)`, value: stats.total_feedback ? stats.average_rating : '—', tone: 'orange' },
-    { icon: '📷', label: 'Customer Uploads', value: stats.total_uploads, tone: 'green' },
+    { icon: '💰', to: 'financials', label: 'Total Income', value: rupees(stats.total_income), tone: 'green' },
+    { icon: '🧾', to: 'financials', label: 'Total Expenses', value: rupees(stats.total_expense), tone: 'orange' },
+    { icon: '📈', to: 'financials', label: 'Net Profit', value: rupees(stats.net_profit), tone: 'blue' },
+    { icon: '🖨️', to: 'billing', label: `Billed (${bills.length} bills)`, value: rupees(billed), tone: 'violet' },
+    { icon: '👥', to: 'customers', label: 'Customers', value: stats.total_customers, tone: 'blue' },
+    { icon: '✉️', to: 'contacts', label: 'Contacts', value: billedContacts(bills).length, tone: 'violet' },
+    { icon: '⭐', to: 'feedback', label: `Rating (${stats.total_feedback} feedback)`, value: stats.total_feedback ? stats.average_rating : '—', tone: 'orange' },
+    { icon: '📷', to: 'messages', label: 'Customer Uploads', value: stats.total_uploads, tone: 'green' },
   ]
 
   return (
     <div>
       <div className="kpi-grid">
         {cards.map((c) => (
-          <div className={`kpi ${c.tone}`} key={c.label}>
+          <button type="button" className={`kpi ${c.tone}`} key={c.label} onClick={() => onNavigate(c.to)}>
             <span className="kpi-icon" aria-hidden="true">{c.icon}</span>
             <div>
               <div className="kpi-value">{c.value}</div>
               <div className="kpi-label">{c.label}</div>
             </div>
-          </div>
+          </button>
         ))}
       </div>
 
@@ -70,20 +71,25 @@ export default function StatsPanel({ token }) {
             { name: 'Expenses', color: '#ea580c', values: expense.map((m) => m.value) },
           ]}
           format={rupees}
+          onOpen={() => onNavigate('financials')}
         />
         <BarChart
           title="Billing per month"
+          onOpen={() => onNavigate('billing')}
           labels={byMonth(bills, (b) => b.total).map((m) => m.label)}
           series={[{ name: 'Billed', color: '#7c3aed', values: byMonth(bills, (b) => b.total).map((m) => m.value) }]}
           format={rupees}
         />
         <BarChart
           title="Website feedback by stars"
+          onOpen={() => onNavigate('feedback')}
           labels={['1★', '2★', '3★', '4★', '5★']}
           series={[{ name: 'Feedback', color: '#d97706', values: [1, 2, 3, 4, 5].map((n) => feedback.filter((f) => f.rating === n).length) }]}
         />
         <div className="chart-card">
-          <h3>Recent bills</h3>
+          <h3>
+            <button type="button" className="chart-link" onClick={() => onNavigate('billing')}>Recent bills →</button>
+          </h3>
           {bills.length === 0 ? (
             <p className="chart-empty">No bills yet.</p>
           ) : (
